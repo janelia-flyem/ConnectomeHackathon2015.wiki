@@ -2,7 +2,7 @@ Table of Contents
 
 * [Overview](Home)
 * [Schedule](Schedule)
-* [Introduction to Fly Optic Lobe and Dataset](Home)
+* [Introduction to Fly Optic Lobe and Dataset](Introduction to Fly Optic Lobe and Dateset)
 * [Hackathon Goals](Goals)
 * [What's Provided](Resources)
 * [Description of Data](Data)
