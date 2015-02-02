@@ -7,7 +7,7 @@ The graph is specified as a list of synapses/T-bars.  Each synapse can have mult
 
 Example:
 
-{
+    {
     "data": [ # list of synaspes
          {
             "T-bar": { # i.e pre-synaptic site
@@ -58,4 +58,4 @@ Example:
             ]
          }
     ]
-}
+    }
