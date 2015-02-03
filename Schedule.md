@@ -15,10 +15,10 @@
  * Shaul Druckmann
 
 * Tools of Analysis (2:30-4:00)
-* * Distributed, Versioned, Image Datastore (DVID) -- Bill Katz
-* * Morphological Analysis -- Ting Zhao
-* * Big Data Connectome Infrastructure -- Peter Li
-* * TBD
+ * Distributed, Versioned, Image Datastore (DVID) -- Bill Katz
+ * Morphological Analysis -- Ting Zhao
+ * Big Data Connectome Infrastructure -- Peter Li
+ * TBD
 
 * Lightning Talk / Introduction (4:30-5:30)
 
