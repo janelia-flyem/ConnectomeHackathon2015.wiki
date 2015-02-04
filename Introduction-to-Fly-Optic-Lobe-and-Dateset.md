@@ -6,8 +6,11 @@ There are many reasons for choosing the fly brain for connectome analyses.  Size
 
 ## Anatomy of the Optic Lobe
 
+![](https://raw.githubusercontent.com/janelia-flyem/ConnectomeHackathon2015/master/wikidata/anatomy.png)
 
 ## Motivating Reconstructing Seven Medulla Columns
+
+![](https://raw.githubusercontent.com/janelia-flyem/ConnectomeHackathon2015/master/wikidata/roi.png)
 
 ## What We Have and Limitations
 
