@@ -1,7 +1,9 @@
-Describes some of the datastructures used in the hack-a-thon.
+# Essential Data
+
+Describes some of the datastructures used in the hackathon.  The data will be in [JSON](http://www.json.org/) and can be retrieved through this repo and/or through DVID.
 
 ## Body Connection (graph) JSON File Format:
-_(for legacy reasons synapses are referred to as "T-bars")_
+*(for legacy reasons synapses are referred to as "T-bars")*
 
 The graph is specified as a list of synapses/T-bars.  Each synapse can have multiple partners.  Synapse and partners will heretofore be referred to as elements. Each element has a representative X,Y,Z coordinate (right-handed coordinate system) which is inside the correct body.  A body ID is provided for element.  There is also a confidence field for each element.  When a proofreader is less sure about the annotation, he/she marks it as 0.5.  This field was not used extensively or consistently in our process but may provide some useful information.
 
@@ -58,4 +60,16 @@ Example:
             ]
          }
     ]
+    }
+
+## Neuron Meta Info
+
+In the reconstruction, there are thousands of body IDs.  Only a few hundred of these body IDs refer to neurons that are http://www.json.org/large enough to identify by name/type.  (Some of the neuronal fragments are due to incompleteness in neuronal tracing but constitute a small portion of the dataset.)  We provide information on these body IDs such as its specific name, what type of neuron is it (neuron types have distinct shape believed to correspond to distinct functionality), how complete the reconstruction of the neuron was (is it incomplete), what region is the neuron located primarily (column 1, 2, etc).  There are also some cell type information that will be provided for each neuron of the cell type such as whether the cell type that the neuron belongs to exists multiple times in a column, once per column, etc.
+
+Example:
+    {
+    "neurons": {
+       "532": { "name": "T4a", "type": "T4", "column": none, "layer": 10, "completeness": "partial", "columnar" : false, "periodicity": none},
+        ....
+    }
     }
