@@ -69,10 +69,20 @@ For the hackathon, we will add one repo with an alias 'Seven Column Medulla'.  T
 * layer9-graph (labelgraph): Body overlap for Layer 9 ROI
 * layer10-graph (labelgraph): Body overlap for Layer 10 ROI
 
-Admin console for datatypes and DVID health.  Links for documentation on endpoints.  Link for different web tools.
-
 ## keyvalue
 
+The *keyvalue* datatype is very straightforward to use and can be called easily from the web browser.  For instance, to grab skeleton file 005.swc from the 'skeletons' datatype, navigate to:
+
+    http://<dvidserver>/api/node/<UUID>/skeletons/005.swc
+
+This will download 005.swc or result in an error if 005.swc does not exist.  If all the keys in a particular key value datatype are desired, one can try call the following:
+
+    http://<dvidserver>/api/node/<UUID>/skeletons/0/z
+
+This will dump all the keys in the ASCII range '0' to 'z' as a list in a JSON file.
+
 ## labelgraph
+
+
 
 ## roi
