@@ -16,6 +16,8 @@ Accessing grayscale8 and labels64 is probably not necessary since a simple datas
 
 Since DVID has an http interface, many requests can be done on the command line.  For more complicated http requests, please use a relevant http library.  In the following, examples will be provided using the linux command line tool, Curl, and the Python 'requests' package.
 
+Fly EM will host a DVID server for the duration of the hackathon to server the relevant data.  There is a public DVID server that hosts a subset of the grayscale and segmentation data at [http://emdata.janelia.org/](http://emdata.janelia.org/).
+
 ## Overview
 Admin console for datatypes and DVID health.  Links for documentation on endpoints.  Link for different web tools.
 
