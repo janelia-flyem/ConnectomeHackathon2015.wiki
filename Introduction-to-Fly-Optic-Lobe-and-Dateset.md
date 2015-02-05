@@ -33,7 +33,7 @@ We also define regions of interest in the Z direction by layer.  In literature, 
 
 ## What We Have and Limitations
 
-Our EM dataset includes seven complete columns (roughly in the center) along with several other columns or partial columns (at the edge of the dataset).  We reconstructed seven medulla columns using techniques found in [Plaza et al '14](http://arxiv.org/abs/1409.1801) and [Plaza '14](http://arxiv.org/abs/1409.1199).  Because the exact boundaries of seven columns are fuzzy and because we did some more tracing outside of the region, there is additional tracing outside of the seven columns.  Fly EM produced the following which will be available for the hackathon (some data is available publicly on github and is indicated parenthesis as public):
+Our EM dataset includes seven complete columns (roughly in the center) along with several other columns or partial columns (at the edge of the dataset).  Each voxel is 10nm x 10nm x 10nm.  We reconstructed seven medulla columns using techniques found in [Plaza et al '14](http://arxiv.org/abs/1409.1801) and [Plaza '14](http://arxiv.org/abs/1409.1199).  Because the exact boundaries of seven columns are fuzzy and because we did some more tracing outside of the region, there is additional tracing outside of the seven columns.  Fly EM produced the following which will be available for the hackathon (some data is available publicly on github and is indicated parenthesis as public):
 
 * Grayscale (8-bit) dataset that is a superset of the segmented data and the seven column reconstruction
 * Automatic segmentation for most of the grayscale dataset (64-bit labels where each label is a body ID)
@@ -42,4 +42,4 @@ Our EM dataset includes seven complete columns (roughly in the center) along wit
 * Synapse locations and pre-synaptic / post-synaptic label assignments (**public**)
 * Cell names and type classification for several bodies (**public**)
 * Skeletons for large neuronal shapes in the dataset (**public**)
-* Contact area between all bodies in the dataset
+* Contact area between all bodies in the dataset as a label graph.  This label graph is also available for each specific ROI.
