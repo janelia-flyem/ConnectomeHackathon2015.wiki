@@ -109,3 +109,14 @@ For queries for a single body and its neighbor, call the following:
 This call effectively gives the volume, surface area, and all bodies touching 425.  The return format is the same as with the subgraph call.  In general, use the subgraph command when information is needed on several bodies.
 
 ## roi
+
+The ROI datatype defines regions of interest in seven column medulla dataset.  It represents the ROI as a collection of 32x32x32 blocks.  This is a tradeoff between the crude resolution when defining the ROI by a simple bounding box versus the large and cumbersome datastructure when defining the ROI precisely at the pixel level.
+
+The most relevant query is checking whether a given point (perhaps a synapse or some other location) exists in a given ROI using the *ptquery*.  The user provides a list of points in x,y,z order and receives a list of true and false response on whether the point exists in the ROI.
+
+To check whether the points [423, 234, 143] and [214, 3256, 211] (given as x, y, z) exist in "a" roi, call the following:
+
+     curl -X GET <dvidserver>/api/node/<UUID>/a/ptquery -d '[[423, 234, 143],[214, 3256, 211]]'
+
+This will return a result like '[false, false]' for example.
+
