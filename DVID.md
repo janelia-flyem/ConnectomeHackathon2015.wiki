@@ -83,6 +83,29 @@ This will dump all the keys in the ASCII range '0' to 'z' as a list in a JSON fi
 
 ## labelgraph
 
+The *labelgraph* supports many types of queries but there are only two HTTP endpoints that should be considered for this hackathon: *subgraph* and *neighbors*.
 
+The subgraph endpoint returns body overlap for the bodies specified in a JSON upon request.  If no such body list is specified, the entire graph is retrieved with the format as specified in [Essential Graph Data](Data):
+
+    http://<dvidserver>/api/node/<UUID>/bodygraph/subgraph
+
+To retrieve a subgraph with only vertex 425 and vertex 2343 using Curl, try
+
+    curl -X GET <dvidserver>/api/node/<UUID>/bodygraph/subgraph -d '{"Vertices" : [{"Id" : 425}, {"Id": 2343}], "Edges" : []}'
+
+In python, this can be done with the requests package as:
+
+    >> import requests
+    >> import json
+    >> jsondata = {'Edges': [], 'Vertices': [{'Id': 8913743}, {'Id': 8913752}]}
+    >> r = requests.get("http://<dvidserver>/api/node/<UUID>/bodygraph/subgraph",
+         data=json.dumps(stuff))
+    >> r.json() # will dump python dictionary
+
+For queries for a single body and its neighbor, call the following:
+
+    http://<dvidserver>/api/node/<UUID>/bodygraph/neighbors/425
+
+This call effectively gives the volume, surface area, and all bodies touching 425.  The return format is the same as with the subgraph call.  In general, use the subgraph command when information is needed on several bodies.
 
 ## roi
