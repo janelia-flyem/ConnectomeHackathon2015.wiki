@@ -4,5 +4,10 @@ NeuTu is a software package to help analyze neuronal reconstructions.  For insta
 
 ## Relevant Features
 
+* Offline SWC Visualization
+
+* Offline Synapse Visualization
+
+* Online Neuron Explorer (linked to DVID)
 
 ## Examples
