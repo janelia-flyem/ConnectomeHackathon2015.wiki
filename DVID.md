@@ -42,11 +42,32 @@ For the hackathon, we will add one repo with an alias 'Seven Column Medulla'.  T
 * f (roi): Column f ROI
 * H (roi): Home column ROI
 * layer1 (roi): Layer 1 ROI
-* layer1 (roi): Layer 1 ROI
-* layer1 (roi): Layer 1 ROI
-* layer1 (roi): Layer 1 ROI
-* layer1 (roi): Layer 1 ROI
-
+* layer2 (roi): Layer 2 ROI
+* layer3 (roi): Layer 3 ROI
+* layer4 (roi): Layer 4 ROI
+* layer5 (roi): Layer 5 ROI
+* layer6 (roi): Layer 6 ROI
+* layer7 (roi): Layer 7 ROI
+* layer8 (roi): Layer 8 ROI
+* layer9 (roi): Layer 9 ROI
+* layer10 (roi): Layer 10 ROI
+* a-graph (labelgraph): Body overlap for a ROI
+* b-graph (labelgraph): Body overlap for b ROI
+* c-graph (labelgraph): Body overlap for c ROI
+* d-graph (labelgraph): Body overlap for d ROI
+* e-graph (labelgraph): Body overlap for e ROI
+* f-graph (labelgraph): Body overlap for f ROI
+* H-graph (labelgraph): Body overlap for H ROI
+* layer1-graph (labelgraph): Body overlap for Layer 1 ROI
+* layer2-graph (labelgraph): Body overlap for Layer 2 ROI
+* layer3-graph (labelgraph): Body overlap for Layer 3 ROI
+* layer4-graph (labelgraph): Body overlap for Layer 4 ROI
+* layer5-graph (labelgraph): Body overlap for Layer 5 ROI
+* layer6-graph (labelgraph): Body overlap for Layer 6 ROI
+* layer7-graph (labelgraph): Body overlap for Layer 7 ROI
+* layer8-graph (labelgraph): Body overlap for Layer 8 ROI
+* layer9-graph (labelgraph): Body overlap for Layer 9 ROI
+* layer10-graph (labelgraph): Body overlap for Layer 10 ROI
 
 Admin console for datatypes and DVID health.  Links for documentation on endpoints.  Link for different web tools.
 
