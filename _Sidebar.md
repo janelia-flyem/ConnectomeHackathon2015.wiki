@@ -9,5 +9,5 @@ Table of Contents
 * [DVID API](DVID)
 * Fly EM Analysis Tools
   * [Neutu](Neutu)
-  * [Web visualization](Web)
+  * [Web visualization](Web Tools)
 * [Hackathon Conclusions (links to relevant research)](links)
