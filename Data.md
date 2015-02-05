@@ -96,4 +96,32 @@ This datastructure includes information on the size of given neuron and all the 
 
 The labelgraph can be obtained from DVID (it is not provided in the repo) as explained in the [DVID API](https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/DVID) section.  DVID contains the label graph for the entire reconstruction and label graph subsets that are computed within each specific ROI (column a, layer1, etc).  The user can extract the whole graph, a subgraph, or just query a particular body ID.  In all cases, the data is returned with the format described in the next paragraph.
 
-The graph is simply a list of Vertices and Edges.  Each Vertex has weight that is its size in voxels (each voxel is 10nm x 10nm x 10nm) and a list of edges.  Each edge points to two vertices and has weight that is the contact area between those two bodies.
+The graph is simply a list of Vertices and Edges.  Each Vertex has weight that is its size in voxels (each voxel is 10nm x 10nm x 10nm).  Each edge points to two vertices and has weight that is the contact area between those two bodies.
+
+Example:
+
+    {
+     "Vertices" : [ # unordered array of vertices
+         {
+              "Id" : 503,
+              "Weight" : 2145667
+         },
+         {
+              "Id" : 721,
+              "Weight" : 10234
+         }
+     ],
+     "Edges" : [ # unordered array of edges
+         {
+              "Id1" : 503,
+              "Id2" : 721,
+              "Weight" : 321
+         },
+         { # all connecting edges for subgraph of vertices are specified
+              "Id1" : 503
+              "Id2" : 1342,
+              "Weight" : 854
+         }
+      }
+
+This example shows a subgraph for nodes 503 and 721.  The have contact area of approximately 321 units where each unit is a voxel face (10nm x 10nm).  When retrieving a subgraph all connecting edges to 503 and 721 are shown so there can be vertex ids in the edge list that are not in the vertex list.
