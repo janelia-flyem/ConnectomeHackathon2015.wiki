@@ -9,4 +9,4 @@ Table of Contents
 * Fly EM Analysis Tools
   * [Neutu](Neutu)
   * [Web visualization](Web)
-* [Hackathon Conclusions (links to relevant research in community)](links)
+* [Hackathon Conclusions (links to relevant research)](links)
