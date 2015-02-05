@@ -5,7 +5,7 @@ Table of Contents
 * [Introduction to Fly Optic Lobe and Dataset](Introduction to Fly Optic Lobe and Dateset)
 * [Hackathon Goals](Goals)
 * [Essential Graph Data](Data)
-* [Skeleton Data](Skeletons)
+* [Morphology Data](Skeletons)
 * [DVID API](DVID)
 * Fly EM Analysis Tools
   * [Neutu](Neutu)
