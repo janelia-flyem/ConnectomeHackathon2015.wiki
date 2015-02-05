@@ -14,11 +14,11 @@ The picture above shows the basic anatomy of the fly optic lobe.  The fly gets i
 
 ![](https://raw.githubusercontent.com/janelia-flyem/ConnectomeHackathon2015/master/wikidata/roi.png)
 
-Our reconstruction is focused on seven *columns* of medulla.  The medulla forms these hexagonal arrays columns.  7 columns gives one center column with 6 neighbors.  Again, one can think of these columns as parallel units in a receptive field.  There are two main goals for analyzing 7 adjacent medulla columns
+Our reconstruction is focused on seven *columns* of medulla.  The medulla forms these hexagonal columnar arrays.  7 columns gives one center column with 6 neighbors.  Again, one can think of these columns as parallel units in a receptive field.  There are two main goals for analyzing 7 adjacent medulla columns:
 
-* Biologically, adjacent columns when correlated together should uncover the motion detection circuit.  Fly EM explored this circuitry in a previous reconstruction that is described in [Takemura'13](http://www.nature.com/nature/journal/v500/n7461/full/nature12450.html).  Our seven column dense reconstruction is larger and more comprehensive than the one in this paper and should offer new insights to this critically important circuit.  Furthermore, there has been a lot of focus on this circuit physiologically which means that it is an ideal circuit to study structural connectivity.
-
-* Presumably, these adjacent columns will be very stereotyped and similar in number of neurons, synapses, etc.  It provides a unique idea to study stereotypy, understand biological variability, and examine common motifs over similar columns of neuropil.
+* Biologically, adjacent columns when correlated together should uncover the motion detection circuit.  Fly EM explored this circuitry in a previous reconstruction that is described in [Takemura'13](http://www.nature.com/nature/journal/v500/n7461/full/nature12450.html).  Our seven column dense reconstruction is larger and more comprehensive than the one in this paper and should offer new insights to this critically important circuit.  Furthermore, there has been a lot of focus on this circuit theoretically and several general physiologically studies.  This suggests that this is an ideal circuit to study structural connectivity, as we should be able to provide many reasonable behavioral hypotheses from structural alone that can guide focused experimentation.
+ 
+* Presumably, these adjacent columns will be very stereotyped and similar in number of neurons, synapses, etc.  It provides an opportunity to study stereotypy, understand biological variability, and examine common motifs over similar columns of neuropil.
 
 ## Regions of Interest and Medulla Anatomy
 
@@ -33,7 +33,7 @@ We also define regions of interest in the Z direction by layer.  In literature, 
 
 ## What We Have and Limitations
 
-Our EM dataset includes seven complete columns (roughly in the center) along with several other columns or partial columns (at the edge of the dataset).  We reconstructed seven medulla columns using techniques found in [1](http://arxiv.org/abs/1409.1801) and [2](http://arxiv.org/abs/1409.1199).  Because the exact boundaries of seven columns are fuzzy and because we did some more tracing outside of the region, there is additional tracing outside of the seven columns.  Fly EM produced the following which will be available for the hackathon (some data is available publicly on github and is indicated parenthesis as public):
+Our EM dataset includes seven complete columns (roughly in the center) along with several other columns or partial columns (at the edge of the dataset).  We reconstructed seven medulla columns using techniques found in [Plaza et al '14](http://arxiv.org/abs/1409.1801) and [Plaza '14](http://arxiv.org/abs/1409.1199).  Because the exact boundaries of seven columns are fuzzy and because we did some more tracing outside of the region, there is additional tracing outside of the seven columns.  Fly EM produced the following which will be available for the hackathon (some data is available publicly on github and is indicated parenthesis as public):
 
 * Grayscale (8-bit) dataset that is a superset of the segmented data and the seven column reconstruction
 * Automatic segmentation for most of the grayscale dataset (64-bit labels where each label is a body ID)
