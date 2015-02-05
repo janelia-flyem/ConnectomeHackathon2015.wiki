@@ -1,0 +1,1 @@
+We have implemented several static javascript utilities to help visualize connectomic data in felxible and lightweight manner.  
