@@ -82,6 +82,7 @@ This will download 005.swc or result in an error if 005.swc does not exist.  If 
 This will dump all the keys in the ASCII range '0' to 'z' as a list in a JSON file.
 
 ## labelgraph
+*We provide main labelgraph ('bodygraph') in DVID and several labelgraphs corresponding to specific ROIs.  If one wants to know the volume of neuron is a specific ROI (such 'a'), using the labelgraph 'a'.*
 
 The *labelgraph* supports many types of queries but there are only two HTTP endpoints that should be considered for this hackathon: *subgraph* and *neighbors*.
 
