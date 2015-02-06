@@ -30,7 +30,7 @@
  * Hackathon (all day -- 8:00AM -6:00 PM) (Spectrum Room / break-out at Bob's Pub)
 
 * Thursday (2/26)
- * Dinner (6:30-8:00PM) (Bobs)
+ * Dinner (6:30-8:00PM) (Bob's Pub)
 
 * Friday (2/27)
  * Hackathon/finalizing work (8:00-11:30 AM) (Spectrum Room / break-out at Bob's Pub)
