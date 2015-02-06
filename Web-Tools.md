@@ -13,8 +13,11 @@ SharkViewer is a web-based viewer for SWC neuron files. It is written entirely i
 An instance of [SharkViewer](http://emanalysis.janelia.org/Shark_Viewer.php) is available with all of the skeletons from the 7 column reconstruction. You can view any neuron by selecting it's name or body id from the drop-down menu. Particle mode allows you to view a 3D representation quickly, while skeleton mode just shows the connections, not the nodes. 
 
 Outside of the hackathon you can set up your own instance of SharkViewer. Simply clone the SharkViewer github repository. To quickly view a swc file: 
+
 1) Open html/Shark_Viewer.html in a modern browser.
+
 2) Click 'Choose File' button to load a SWC file.
+
 More detailed instructions on how to customize your instance are available on the SharkViewer github repository.
 
 [SharkViewer on Github](https://github.com/JaneliaSciComp/SharkViewer)
