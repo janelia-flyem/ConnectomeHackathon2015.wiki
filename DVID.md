@@ -10,18 +10,18 @@ DVID supports many different datatypes, most relevantly:
 * keyvalue (a simple mapping of names to a files)
 * roi (a series of small block ids that define a Region of Interest)
 
-DVID is unnecessary if one is only working with synapse and neuron info files stored statically in this repo.  For this hackathon, one might also access 1) the label graph that contains neuron overlap information and 2) the Regions of Interest (ROIs) that precisely define the boundaries of given neuropil.  Descriptions of how to access this data and others is provided below.
+For this hackathon, DVID is unnecessary if one is only working with synapse and neuron info files stored statically in this repo.  However, one might also need access to 1) the label graph that contains neuron overlap information and 2) the Regions of Interest (ROIs) that precisely define the boundaries of given neuropil.  Descriptions of how to access this data and others are provided below.
 
-Directly accessing the grayscale8 and labels64 is probably not necessary for the hackathon.  However, if one wants more information, please consult DVID documentation.  To browse the image data as means of getting context for the analysis or to explore anomalies, please use the DVID web viewer written in javascript and described in [Web visualization](Web Tools).
+Directly accessing the grayscale8 and labels64 is probably not necessary for the hackathon.  However, if one wants more information, please consult DVID documentation.  To browse the image data as a means of getting context for the analysis or to explore anomalies, please use the DVID web viewer written in javascript and described in [Web visualization](Web Tools).
 
 Since DVID has an http interface, many requests can be done in a web browser.  For more complicated http requests, please use a relevant http library.  In the following, examples will be provided using the linux command line tool, Curl, and the Python 'requests' package.
 
 Fly EM will host a DVID server for the duration of the hackathon to serve the relevant data.  There is a public DVID server that hosts a subset of the grayscale and segmentation data at [http://emdata.janelia.org/](http://emdata.janelia.org/).
 
 ## Overview
-For documentation on specific datatypes and other links to [Web visualization](Web Tools) tools, navigate to **http://<dvidserverlocation>**.  
+For documentation on specific datatypes and other links to [Web visualization](Web Tools) tools, navigate to **http://DVIDSERVERLOCATION**.  
 
-To explore the names of the datatypes and other information stored on the dvid server, navigate to **http://<dvidserverlocation>/console/#/dashboard**.  As an example see [http://emdata.janelia.org/console/#/dashboard](http://emdata.janelia.org/console/#/dashboard) (screenshot below).
+To explore the names of the datatypes and other information stored on the dvid server, navigate to **http://DVIDSERVERLOCATION/console/#/dashboard**.  As an example see [http://emdata.janelia.org/console/#/dashboard](http://emdata.janelia.org/console/#/dashboard) (screenshot below).
 
 ![](https://raw.githubusercontent.com/janelia-flyem/ConnectomeHackathon2015/master/wikidata/dvid.png)
 
@@ -73,11 +73,11 @@ For the hackathon, we will add one repo with an alias 'Seven Column Medulla'.  T
 
 The *keyvalue* datatype is very straightforward to use and can be called easily from the web browser.  For instance, to grab skeleton file 005.swc from the 'skeletons' datatype, navigate to:
 
-    http://<dvidserver>/api/node/<UUID>/skeletons/005.swc
+    http://DVIDSERVER/api/node/<UUID>/skeletons/005.swc
 
 This will download 005.swc or result in an error if 005.swc does not exist.  If all the keys in a particular key value datatype are desired, one can try call the following:
 
-    http://<dvidserver>/api/node/<UUID>/skeletons/0/z
+    http://DVIDSERVER/api/node/<UUID>/skeletons/0/z
 
 This will dump all the keys in the ASCII range '0' to 'z' as a list in a JSON file.
 
@@ -88,24 +88,24 @@ The *labelgraph* supports many types of queries but there are only two HTTP endp
 
 The subgraph endpoint returns body overlap for the bodies specified in a JSON upon request.  If no such body list is specified, the entire graph is retrieved with the format as specified in [Essential Graph Data](Data):
 
-    http://<dvidserver>/api/node/<UUID>/bodygraph/subgraph
+    http://DVIDSERVER/api/node/<UUID>/bodygraph/subgraph
 
 To retrieve a subgraph with only vertex 425 and vertex 2343 using Curl, try
 
-    curl -X GET <dvidserver>/api/node/<UUID>/bodygraph/subgraph -d '{"Vertices" : [{"Id" : 425}, {"Id": 2343}], "Edges" : []}'
+    curl -X GET DVIDSERVER/api/node/<UUID>/bodygraph/subgraph -d '{"Vertices" : [{"Id" : 425}, {"Id": 2343}], "Edges" : []}'
 
 In python, this can be done with the requests package as:
 
     >> import requests
     >> import json
     >> jsondata = {'Edges': [], 'Vertices': [{'Id': 8913743}, {'Id': 8913752}]}
-    >> r = requests.get("http://<dvidserver>/api/node/<UUID>/bodygraph/subgraph",
+    >> r = requests.get("http://DVIDSERVER/api/node/<UUID>/bodygraph/subgraph",
          data=json.dumps(jsondata))
     >> r.json() # will dump python dictionary
 
 For queries for a single body and its neighbor, call the following:
 
-    http://<dvidserver>/api/node/<UUID>/bodygraph/neighbors/425
+    http://DVIDSERVER/api/node/<UUID>/bodygraph/neighbors/425
 
 This call effectively gives the volume, surface area, and all bodies touching 425.  The return format is the same as with the subgraph call.  In general, use the subgraph command when information is needed on several bodies.
 
@@ -119,14 +119,14 @@ The most relevant query is checking whether a given point (perhaps a synapse or 
 
 To check whether the points [423, 234, 143] and [214, 3256, 211] (given as x, y, z) exist in "a" roi, call the following:
 
-     curl -X GET <dvidserver>/api/node/<UUID>/a/ptquery -d '[[423, 234, 143],[214, 3256, 211]]'
+     curl -X GET DVIDSERVER/api/node/<UUID>/a/ptquery -d '[[423, 234, 143],[214, 3256, 211]]'
 
 This will return a result like '[false, false]' for example.  In Python this would be:
 
     >> import requests
     >> import json
     >> jsondata = [[423, 234, 143],[214, 3256, 211]]
-    >> r = requests.get("http://<dvidserver>/api/node/<UUID>/a/ptquery",
+    >> r = requests.get("http://DVIDSERVER/api/node/<UUID>/a/ptquery",
          data=json.dumps(jsondata))
     >> r.json() # will dump python dictionary
 
@@ -144,5 +144,5 @@ Here this gives two runs both on Z plane 5.  The first run includes blocks 3 thr
 
 Blocks can be fetched from the web browser for ROI *a* using the *roi* endpoint:
 
-    http://<dvidserver>/api/node/<UUID>/a/roi
+    http://DVIDSERVER/api/node/<UUID>/a/roi
 
