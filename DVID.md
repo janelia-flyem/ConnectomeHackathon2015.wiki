@@ -100,7 +100,7 @@ In python, this can be done with the requests package as:
     >> import json
     >> jsondata = {'Edges': [], 'Vertices': [{'Id': 8913743}, {'Id': 8913752}]}
     >> r = requests.get("http://<dvidserver>/api/node/<UUID>/bodygraph/subgraph",
-         data=json.dumps(stuff))
+         data=json.dumps(jsondata))
     >> r.json() # will dump python dictionary
 
 For queries for a single body and its neighbor, call the following:
@@ -113,11 +113,36 @@ This call effectively gives the volume, surface area, and all bodies touching 42
 
 The ROI datatype defines regions of interest in seven column medulla dataset.  It represents the ROI as a collection of 32x32x32 blocks.  This is a tradeoff between the crude resolution when defining the ROI by a simple bounding box versus the large and cumbersome datastructure when defining the ROI precisely at the pixel level.
 
+### Finding Points in an ROI
+
 The most relevant query is checking whether a given point (perhaps a synapse or some other location) exists in a given ROI using the *ptquery*.  The user provides a list of points in x,y,z order and receives a list of true and false response on whether the point exists in the ROI.
 
 To check whether the points [423, 234, 143] and [214, 3256, 211] (given as x, y, z) exist in "a" roi, call the following:
 
      curl -X GET <dvidserver>/api/node/<UUID>/a/ptquery -d '[[423, 234, 143],[214, 3256, 211]]'
 
-This will return a result like '[false, false]' for example.
+This will return a result like '[false, false]' for example.  In Python this would be:
+
+    >> import requests
+    >> import json
+    >> jsondata = [[423, 234, 143],[214, 3256, 211]]
+    >> r = requests.get("http://<dvidserver>/api/node/<UUID>/a/ptquery",
+         data=json.dumps(jsondata))
+    >> r.json() # will dump python dictionary
+
+### Retrieving the Entire ROI
+
+DVID allows the user to retrieve the entire ROI as a list of block coordinates in JSON.  To improve the compaction of data, the list is run-length encoded in the X dimension.  The blocks format returned is in JSON:
+
+    [[z, y, xmin, xmax], ...]
+
+For instance, the following could be an ROI:
+
+    [[5, 11, 3, 7], [5, 12, 3, 8]]
+
+Here this gives two runs both on Z plane 5.  The first run includes blocks 3 through 7 (including 7) for Y=11.  The second run includes blocks 3 through 8 for Y=12.  **Note the order is z,y,x and not x,y,z as for the point query.**
+
+Blocks can be fetched from the web browser for ROI *a* using the *roi* endpoint:
+
+    http://<dvidserver>/api/node/<UUID>/a/roi
 
