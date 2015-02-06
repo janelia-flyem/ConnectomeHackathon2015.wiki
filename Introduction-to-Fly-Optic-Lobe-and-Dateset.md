@@ -36,7 +36,7 @@ We also define regions of interest in the Z direction by layer.  In literature, 
 Our EM dataset includes seven complete columns (roughly at the center of the dataset) along with several other columns or partial columns (at the edge of the dataset).  Each voxel is 10nm x 10nm x 10nm.  We reconstructed seven medulla columns using techniques found in [Plaza et al '14](http://arxiv.org/abs/1409.1801) and [Plaza '14](http://arxiv.org/abs/1409.1199).  Because the exact boundaries of seven columns are fuzzy and because we did some more tracing outside of the region, the total reconstruction is bigger than the seven columns.  Fly EM produced the following which will be available for the hackathon (some data is available publicly on github and is indicated as ***public***):
 
 * Grayscale (8-bit) dataset that is a superset of the segmented data and the seven column reconstruction
-* Automatic segmentation for most of the grayscale dataset (64-bit labels where each label is a body ID) -- (**the terms *body* and *neuron* will be used interchangeably**)
+* Automatic segmentation for most of the grayscale dataset (64-bit labels where each label is a body ID) -- (**the terms *body* and *neuron* will mostly be used interchangeably, though a body tends to include neuronal fragments that have not been identified**)
 * Proofread and refined segmentation for approximately seven medulla columns 
 * Manually drawn regions of interest to define different compartments of the neuropil (such as the different columns and the different layers in the medulla)
 * Synapse locations and pre-synaptic / post-synaptic label assignments (**public**)
