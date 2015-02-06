@@ -1,5 +1,5 @@
 # Accessing Neuron Morphology
 
-Attendees can access the volumetric reconstruction of all reconstructed neurons.  These reconstructions are not necessarily pixel perfect but are probably close enough.  To access neurons with this level of detail, please consult the next section on [DVID API](https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/DVID).
+Attendees can access the volumetric reconstruction of all neurons/bodies in our dataset.  These reconstructions are not necessarily pixel perfect but are probably close enough in most cases.  To access neurons with this level of detail, please consult the next section on [DVID API](https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/DVID).
 
 In many circumstances, working directly with neuronal shapes with voxel precision is unnecessary.  Therefore, we skeletonize our neurons using algorithms found in [??](ZZ).  These skeletons have been uploaded to this git repo in a SWC file format described at [http://research.mssm.edu/cnic/swc.html](http://research.mssm.edu/cnic/swc.html).  In general, the file provides a list of points of different radii that comprise a skeleton using the dataset's coordinates.  The name of each file is the body id of the skeleton.
