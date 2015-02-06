@@ -1,4 +1,4 @@
-# Schedule 2/23/15-2/27/15
+# Schedule Feb 23-27 2015
 
 ## Workshop Schedule (2/23) (Seminar Room)
 
