@@ -113,7 +113,7 @@ This call effectively gives the volume, surface area, and all bodies touching 42
 
 The ROI datatype defines regions of interest in seven column medulla dataset.  It represents the ROI as a collection of 32x32x32 blocks.  This is a tradeoff between the crude resolution when defining the ROI by a simple bounding box versus the large and cumbersome datastructure when defining the ROI precisely at the pixel level.
 
-### Finding Points in an ROI
+**Finding Points in an ROI**
 
 The most relevant query is checking whether a given point (perhaps a synapse or some other location) exists in a given ROI using the *ptquery*.  The user provides a list of points in x,y,z order and receives a list of true and false response on whether the point exists in the ROI.
 
@@ -130,7 +130,7 @@ This will return a result like '[false, false]' for example.  In Python this wou
          data=json.dumps(jsondata))
     >> r.json() # will dump python dictionary
 
-### Retrieving the Entire ROI
+**Retrieving the Entire ROI**
 
 DVID allows the user to retrieve the entire ROI as a list of block coordinates in JSON.  To improve the compaction of data, the list is run-length encoded in the X dimension.  The blocks format returned is in JSON:
 
