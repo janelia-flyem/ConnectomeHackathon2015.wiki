@@ -21,5 +21,5 @@
 
 * The structural connectome does not reveal the transmitter of the synapse, i.e., is a synapse inhibitory or excitory.  It might be possible to determine by information flow or other metrics whether signs are mostly likely to be positive or negative.  Could the determination of just a few of these signs (by separately sequencing the RNA of those cell types) help determine the rest of the network?  Perhaps, even crude hypotheses could be used to guide functional hypotheses that could accelerate experimentation.
 
-* Creation of standard libraries for neuronal simulation for certain motifs.  Perhaps these motifs can be found and then applied to other parts of the fly brain or other organisms.
+* Creation of standard libraries for neuronal simulation for certain circuit motifs.  Perhaps these motifs can be automatically identified in other parts of the fly brain (or in other organisms) and then these simulation models can be reused.
 
