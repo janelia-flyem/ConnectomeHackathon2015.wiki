@@ -35,4 +35,4 @@
 * Friday (2/27)
  * Hackathon/finalizing work (8:00-11:30 AM) (Spectrum Room / break-out Bob's Pub)
  * Quick Roundtable (1:00-3:00 PM) (TBD) (informal presentation of thoughts or results)
- * Shuttle Departure (3:15 PM) (front desk) 
+ * Finished! (3:00 PM)
