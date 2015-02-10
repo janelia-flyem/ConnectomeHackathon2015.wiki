@@ -1,6 +1,6 @@
 # DVID API and Usage
 
-The distributed, versioned, image-oriented datastore (DVID) ([https://github.com/janelia-flyem/dvid](https://github.com/janelia-flyem/dvid)) is our primary infrastructure for connectomics data, e.g., grayscale and segmentation label volume data.  DVID is not just a database but provides a convenient HTTP-based API and business logic to efficiently access the data.  It is meant to provide a unified mechanism to access Big Data, especially to facilitate neuronal reconstruction.
+The distributed, versioned, image-oriented datastore (DVID) ([https://github.com/janelia-flyem/dvid](https://github.com/janelia-flyem/dvid)) is our primary infrastructure for connectomics data, including grayscale and segmentation label volume data.  DVID can be thought of as a HTTP service that provides a high-level connectomics data API that facilitates neuronal reconstruction.
 
 DVID supports many different datatypes.  For the Hackathon, we will be mostly concerned with:
 
