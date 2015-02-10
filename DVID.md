@@ -1,8 +1,8 @@
 # DVID API and Usage
 
-The distributed, versioned, image-oriented datastore (DVID) ([https://github.com/janelia-flyem/dvid](https://github.com/janelia-flyem/dvid)) is our primary infrastructure for serving grayscale and segmentation label volume data.  DVID is not a database but provides a convenient HTTP-based API and business logic to efficiently access the data.  It is meant to provide a unified mechanism to access Big Data, especially to facilitate neuronal reconstruction.
+The distributed, versioned, image-oriented datastore (DVID) ([https://github.com/janelia-flyem/dvid](https://github.com/janelia-flyem/dvid)) is our primary infrastructure for connectomics data, e.g., grayscale and segmentation label volume data.  DVID is not just a database but provides a convenient HTTP-based API and business logic to efficiently access the data.  It is meant to provide a unified mechanism to access Big Data, especially to facilitate neuronal reconstruction.
 
-DVID supports many different datatypes, most relevantly:
+DVID supports many different datatypes.  For the Hackathon, we will be mostly concerned with:
 
 * grayscale8 (8-bit EM grayscale data)
 * labels64 (64 bit segmentation labels)
@@ -10,11 +10,11 @@ DVID supports many different datatypes, most relevantly:
 * keyvalue (a simple mapping of names to a files)
 * roi (a series of small block ids that define a Region of Interest)
 
-For this hackathon, DVID is unnecessary if one is only working with synapse and neuron info files stored statically in this repo.  However, one might also need access to 1) the label graph that contains neuron overlap information and 2) the Regions of Interest (ROIs) that precisely define the boundaries of given neuropil.  Descriptions of how to access this data and others are provided below.
+If you only need synapse and neuron info files, you can simply get these files from disk (or via a GET HTTP request to a DVID keyvalue instance).  
 
-Directly accessing the grayscale8 and labels64 is probably not necessary for the hackathon.  However, if one wants more information, please consult DVID documentation.  To browse the image data as a means of getting context for the analysis or to explore anomalies, please use the DVID web viewer written in javascript and described in [Web visualization](Web Tools).
+However, you might want to get image or label data for context or to explore anomalies, or neuron overlap information from the labelgraph, or Regions of Interest (ROIs) that precisely define the boundaries of a given neuropil.  You can make simple HTTP requests of the DVID server to retrieve this data through a nice command-line program like httpie, a HTTP library in your favorite language, or even as a URL that can be visited with a web browser.
 
-Since DVID has an http interface, many requests can be done in a web browser.  For more complicated http requests, please use a relevant http library.  In the following, examples will be provided using the linux command line tool, Curl, and the Python 'requests' package.
+You can browse image or label data with the DVID web viewer described in [Web visualization](Web Tools).
 
 Fly EM will host a DVID server for the duration of the hackathon to serve the relevant data.  There is a public DVID server that hosts a subset of the grayscale and segmentation data at [http://emdata.janelia.org/](http://emdata.janelia.org/).
 
@@ -27,7 +27,7 @@ To explore the names of the datatypes and other information stored on the dvid s
 
 The console shows available repositories (only one here).  In this example, the alias is 'FIB-25 (ROI- restricted)'.  Underneath this alias is a unique identifier for the repository called a UUID.  When using the API, one just needs to use the first few characters of the ID to uniquely identify the proper repository.  In this case, 'bf1' will uniquely identify this repo.  Note that the consoles shows the available datatypes like 'grayscale' (grayscale8) and 'onecolumn' (ROI) in the repo.  It also shows server activity in the 'Server Monitoring' window.
 
-For the hackathon, we will add one repo with an alias 'Seven Column Medulla'.  The server will contain the following datatypes.
+For the hackathon, we will add one repo with the alias "FIB-25" and description "Seven Column Medulla".  The server will contain the following datatypes.
 
 * grayscale (grayscale8)
 * bodies (labels64): segmentation (body label IDs)
