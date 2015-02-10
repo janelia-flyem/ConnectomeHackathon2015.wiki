@@ -14,7 +14,7 @@
  * Gerry Rubin (Executive Director)
  * Shaul Druckmann (Group Leader)
 
-* Tools of Analysis (2:30-4:00 PM)
+* Tools for Connectomics (2:30-4:00 PM)
  * Distributed, Versioned, Image Datastore (DVID) -- Bill Katz (Senior Software Engineer)
  * Morphological Analysis -- Ting Zhao (Senior Software Engineer)
  * Big Data Connectome Infrastructure -- Peter Li (Google)
