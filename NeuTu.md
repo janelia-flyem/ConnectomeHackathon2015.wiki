@@ -6,7 +6,7 @@ NeuTu is a software package to help analyze neuronal reconstructions.  For insta
 
 * Offline SWC Visualization
 
-+ The user can load any local SWC files into NeuTu and view the neurons in 3D. Various coloring options and geometrical modes are available for showing specific information more clearly.
+** The user can load any local SWC files into NeuTu and view the neurons in 3D. Various coloring options and geometrical modes are available for showing specific information more clearly.
 
 * Offline Synapse Visualization
 
