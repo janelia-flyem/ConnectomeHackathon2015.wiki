@@ -34,40 +34,40 @@ For the hackathon, we will add one repo with the alias "FIB-25" and description 
 * graphdata (labels64): Contains the synapse and neuron info files in this repo
 * skeletons (labels64): Contains the skeletons SWC files in this repo
 * bodygraph (labelgraph): Body overlap graph for entire segmentation (given by body label IDs)
-* a (roi): Column a ROI
-* b (roi): Column b ROI
-* c (roi): Column c ROI
-* d (roi): Column d ROI
-* e (roi): Column e ROI
-* f (roi): Column f ROI
-* H (roi): Home column ROI
-* layer1 (roi): Layer 1 ROI
-* layer2 (roi): Layer 2 ROI
-* layer3 (roi): Layer 3 ROI
-* layer4 (roi): Layer 4 ROI
-* layer5 (roi): Layer 5 ROI
-* layer6 (roi): Layer 6 ROI
-* layer7 (roi): Layer 7 ROI
-* layer8 (roi): Layer 8 ROI
-* layer9 (roi): Layer 9 ROI
-* layer10 (roi): Layer 10 ROI
-* a-graph (labelgraph): Body overlap for a ROI
-* b-graph (labelgraph): Body overlap for b ROI
-* c-graph (labelgraph): Body overlap for c ROI
-* d-graph (labelgraph): Body overlap for d ROI
-* e-graph (labelgraph): Body overlap for e ROI
-* f-graph (labelgraph): Body overlap for f ROI
-* H-graph (labelgraph): Body overlap for H ROI
-* layer1-graph (labelgraph): Body overlap for Layer 1 ROI
-* layer2-graph (labelgraph): Body overlap for Layer 2 ROI
-* layer3-graph (labelgraph): Body overlap for Layer 3 ROI
-* layer4-graph (labelgraph): Body overlap for Layer 4 ROI
-* layer5-graph (labelgraph): Body overlap for Layer 5 ROI
-* layer6-graph (labelgraph): Body overlap for Layer 6 ROI
-* layer7-graph (labelgraph): Body overlap for Layer 7 ROI
-* layer8-graph (labelgraph): Body overlap for Layer 8 ROI
-* layer9-graph (labelgraph): Body overlap for Layer 9 ROI
-* layer10-graph (labelgraph): Body overlap for Layer 10 ROI
+* roi_a (roi): Column a ROI
+* roi_b (roi): Column b ROI
+* roi_c (roi): Column c ROI
+* roi_d (roi): Column d ROI
+* roi_e (roi): Column e ROI
+* roi_f (roi): Column f ROI
+* roi_h (roi): Home column ROI
+* roi_m1 (roi): Layer 1 ROI
+* roi_m2 (roi): Layer 2 ROI
+* roi_m3 (roi): Layer 3 ROI
+* roi_m4 (roi): Layer 4 ROI
+* roi_m5 (roi): Layer 5 ROI
+* roi_m6 (roi): Layer 6 ROI
+* roi_m7 (roi): Layer 7 ROI
+* roi_m8 (roi): Layer 8 ROI
+* roi_m9 (roi): Layer 9 ROI
+* roi_m10 (roi): Layer 10 ROI
+* graph_roi_a (labelgraph): Body overlap for a ROI
+* graph_roi_b (labelgraph): Body overlap for b ROI
+* graph_roi_c (labelgraph): Body overlap for c ROI
+* graph_roi_d (labelgraph): Body overlap for d ROI
+* graph_roi_e (labelgraph): Body overlap for e ROI
+* graph_roi_f (labelgraph): Body overlap for f ROI
+* graph_roi_h (labelgraph): Body overlap for H ROI
+* graph_roi_m1 (labelgraph): Body overlap for Layer 1 ROI
+* graph_roi_m2 (labelgraph): Body overlap for Layer 2 ROI
+* graph_roi_m3 (labelgraph): Body overlap for Layer 3 ROI
+* graph_roi_m4 (labelgraph): Body overlap for Layer 4 ROI
+* graph_roi_m5 (labelgraph): Body overlap for Layer 5 ROI
+* graph_roi_m6 (labelgraph): Body overlap for Layer 6 ROI
+* graph_roi_m7 (labelgraph): Body overlap for Layer 7 ROI
+* graph_roi_m8 (labelgraph): Body overlap for Layer 8 ROI
+* graph_roi_m9 (labelgraph): Body overlap for Layer 9 ROI
+* graph_roi_m10 (labelgraph): Body overlap for Layer 10 ROI
 
 ## keyvalue
 
@@ -82,7 +82,7 @@ This will download 005.swc or result in an error if 005.swc does not exist.  If 
 This will dump all the keys in the ASCII range '0' to 'z' as a list in a JSON file.
 
 ## labelgraph
-*(We will provide a main labelgraph ('bodygraph') in DVID and several labelgraphs corresponding to specific ROIs.  If one wants to know the volume of a body in a specific ROI (such 'a'), using the labelgraph 'a'.)*
+*(We will provide a main labelgraph ('bodygraph') in DVID and several labelgraphs corresponding to specific ROIs.  If one wants to know the volume of a body in a specific ROI (such 'roi_a'), using the labelgraph 'roi_a'.)*
 
 The *labelgraph* supports many types of queries but there are only two HTTP endpoints that should be considered for this hackathon: *subgraph* and *neighbors*.
 
@@ -117,16 +117,16 @@ The ROI datatype defines regions of interest in the seven column medulla dataset
 
 Probably the most relevant query is checking whether a given point (perhaps a synapse or some other location) exists in a given ROI using the *ptquery*.  The user provides a list of points in x,y,z order and receives a list of true/false answers on whether the points exist in the ROI.
 
-To check whether the points *[423, 234, 143]* and *[214, 3256, 211]* (given as x, y, z) exist in "a" roi, call the following:
+To check whether the points *[423, 234, 143]* and *[214, 3256, 211]* (given as x, y, z) exist in "roi_a" roi, call the following:
 
-     curl -X GET DVIDSERVER/api/node/<UUID>/a/ptquery -d '[[423, 234, 143],[214, 3256, 211]]'
+     curl -X GET DVIDSERVER/api/node/<UUID>/roi_a/ptquery -d '[[423, 234, 143],[214, 3256, 211]]'
 
 This will return a result like '[false, false]' for example.  In Python this would be:
 
     >> import requests
     >> import json
     >> jsondata = [[423, 234, 143],[214, 3256, 211]]
-    >> r = requests.get("http://DVIDSERVER/api/node/<UUID>/a/ptquery",
+    >> r = requests.get("http://DVIDSERVER/api/node/<UUID>/roi_a/ptquery",
          data=json.dumps(jsondata))
     >> r.json() # will dump python dictionary
 
@@ -142,7 +142,7 @@ For instance, the following could be an ROI:
 
 Here this gives two runs both on Z plane 5.  The first run includes blocks 3 through 7 (including 7) for Y=11.  The second run includes blocks 3 through 8 for Y=12.  **Note the order is z,y,x and not x,y,z as for the point query.**
 
-Blocks can be fetched from the web browser for ROI *a* using the *roi* endpoint:
+Blocks can be fetched from the web browser for ROI *roi_a* using the *roi* endpoint:
 
-    http://DVIDSERVER/api/node/<UUID>/a/roi
+    http://DVIDSERVER/api/node/<UUID>/roi_a/roi
 
