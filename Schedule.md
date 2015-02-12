@@ -14,13 +14,13 @@
  * Gerry Rubin (Executive Director)
  * Shaul Druckmann (Group Leader)
 
-* Tools for Connectomics (2:30-4:00 PM) (15 min talks)
+* Tools for Connectomics (2:30-4:00 PM)
  * Distributed, Versioned, Image Datastore (DVID) -- Bill Katz (Senior Software Engineer) (30 min)
- * Morphological Analysis -- Ting Zhao (Senior Software Engineer)
- * Big Data Connectome Infrastructure -- Peter Li (Google)
- * Emmanuel Klinger (Max Planck Institute)
+ * Morphological Analysis -- Ting Zhao (Senior Software Engineer) (20 min)
+ * Big Data Connectome Infrastructure -- Peter Li (Google) (20 min)
+ * Emmanuel Klinger (Max Planck Institute) (20 min)
 
-* Lightning Talk / Attendee Introductions (4:30-5:30) (around 5 minutes per hackathon attendee)
+* Lightning Talk / Attendee Introductions (4:30-5:30) *(Each participant should describe his/her background and interests for this hackathon in 1-2 minutes.  Participants are welcome to present their data and algorithms -- limited to 10 minutes)*
 
 * Dinner (5:45-7) (Dining Room)
 
