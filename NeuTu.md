@@ -16,4 +16,4 @@ NeuTu has configurable links to DVID, allowing the user to load data from a cert
 
 * SWC Visualization
 
-https://www.dropbox.com/s/lj4myw8yr1yjj4h/explore_swc.mp4?dl=0
+[Demo video](https://www.dropbox.com/s/lj4myw8yr1yjj4h/explore_swc.mp4?dl=0)
