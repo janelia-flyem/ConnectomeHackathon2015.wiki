@@ -5,7 +5,7 @@ We have implemented several static javascript utilities to help visualize connec
 During the hackathon, these tools will be available through a Janelia server and will access the DVID server for data.  In many cases, like for SharkViewer, the visualization does not require DVID but can work with specific data files, such as SWC files.
 
 ## Tables
-TODO
+*TBD*
 
 ## SharkViewer
 SharkViewer is a web-based viewer for SWC neuron files. It is written entirely in JavaScript using Three.js. To view SWC format guidelines visit: http://research.mssm.edu/cnic/swc.html
@@ -27,7 +27,8 @@ Gorgonian is a web-based interactive graph visualization for the connectome. Gor
 
 [Gorgonian](http://emanalysis.janelia.org/gorgonian.php) will be populated with the data from the seven column reconstruction during the hackathon.
 
-TODO - github repo, video
+*TBD - github repo, video*
 
 ## DVID Volume Viewer
-(how to use for the hackathon, how to use independent of the hackathon, link to repo, tool features)
+
+*TBD*
