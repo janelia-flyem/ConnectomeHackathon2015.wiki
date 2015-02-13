@@ -19,4 +19,4 @@ The workshop will center around cutting edge data collected from the fly optic l
 
 ## About the Fly EM Team
 
-[Fly EM](http://www.janelia.org/team-project/fly-em) is a project team at [Janelia Research Campus](http://janelia.org/) composed of leading biologists, computer scientists, group leaders, and trained technicians.  Our goal is to both develop the technology to extract connectomes from the fly brain using electron microscopy (EM) images and to analyze these connectomes.
+[Fly EM](http://www.janelia.org/team-project/fly-em) is a project team at [Janelia Research Campus](http://janelia.org/) composed of leading biologists, computer scientists, group leaders, and trained technicians.  Our goal is to both develop the technology to extract connectomes from the fly brain using electron microscopy (EM) images and to analyze these connectomes.  For teams news and other announcements please follow *@janeliaflyem* on Twitter.
