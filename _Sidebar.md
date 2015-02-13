@@ -1,6 +1,7 @@
 Table of Contents
 
 * [Overview](Home)
+* [Participants](Participants)
 * [Workshop Schedule](Schedule)
 * [Introduction to Fly Optic Lobe and Dataset](Introduction to Fly Optic Lobe and Dateset)
 * [Hackathon Goals](Goals)
