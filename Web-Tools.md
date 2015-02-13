@@ -23,7 +23,11 @@ More detailed instructions on how to customize your instance are available on th
 [SharkViewer on Github](https://github.com/JaneliaSciComp/SharkViewer)
 
 ## Gorgonian
-(how to use for the hackathon, how to use independent of the hackathon, link to repo, tool features)
+Gorgonian is a web-based interactive graph visualization for the connectome. Gorgonian represents neuron as nodes and connections between neurons as edges. The user can select neurons and highlight primary and secondary connections. The minimum threshold for connection strength can be adjusted to view weaker or stronger connections interactively. The view plane can also be selected. Search functionality allowing a user to search for a neuron or group of neurons by id or name and allows regular expressions. Gorgonian is integrated with SharkViewer; at the click of a button you can view the highlighted neurons’ skeletons as well as the skeletons of the primary connections in 3D. 
+
+[Gorgonian](http://emanalysis.janelia.org/gorgonian.php) will be populated with the data from the seven column reconstruction during the hackathon.
+
+TODO - github repo, video
 
 ## DVID Volume Viewer
 (how to use for the hackathon, how to use independent of the hackathon, link to repo, tool features)
