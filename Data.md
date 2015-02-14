@@ -70,25 +70,26 @@ In this example, body 501 has two T-bars and six total partners.  One of the syn
 
 ## Neuron Meta Info (JSON file format)
 
-In the reconstruction, there are thousands of body IDs.  Only a few hundred of these body IDs refer to neurons that are large enough to identify by name/type.  (Some of the neuronal fragments are due to incompleteness in neuronal tracing but constitute a small portion of the dataset.)  We provide information on these body IDs such as its specific name, what cell type it is (neuron types have distinct shape believed to correspond to distinct functionality), the completeness of the neuronal reconstruction (is it finished), what region is the neuron located primarily (column 1, 2, etc for columnar neurons, layer 1, layer 2, etc for tangential neurons).  There is also some cell-type information that will be provided redundantly for each neuron instantiation of the cell type, such as whether the cell type, that the neuron belongs to, exists multiple times in a column, once per column, etc.
+In the reconstruction, there are thousands of body IDs. Only a few hundred of these body IDs refer to neurons that are large enough to identify by type (through comparison with other methods, e.g. through random silver staining of different cell types or genetic targeting of fluorescent proteins to different cell types). Some of the neuronal fragments remaining are due to incompleteness in reassembly of the fragments, but that should constitute only a small fraction of the dataset. 
+
+For each of these larger body, we provide biological information (tagged to the numeric body ID) that aids in classifying the neuron. Each neuron can be classified into a cell type, by the shape of its projections. Different neurons of the same type are located at different spatial locations. Given the repetitive structure of the fly visual system (https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/Introduction%20to%20Fly%20Optic%20Lobe%20and%20Dateset), cells that have arborizations in mostly a single column can be named by identifying this columnar identity (which defines their spatial position). In contrast, cells which are non-columnar are harder to name, and are simply described by a numeric identifier that iterates over the different cells. 
+
+Different types of cells can also be grouped together - through having arborizations that are anatomically similar. We divide this grouping into two levels. The first we term a "class". Classes include groupings of cells such as photoreceptors (R), or laminar monopolar cells (L) etc. The second, more inclusive grouping we term a "superclass". This groups together cells that provide input to the medulla (from the lamina) (Lamina neuron), as well as cells with arborization patterns entirely within the lamina (e.g. Intrinsic Medulla neurons). 
+
+The following example shows two identified cells within the reconstruction: 
 
 Example:
 
     {
-    "neurons": {
-       "532": { "name": "T4a", "type": "T4", "ROI": "layer10",
-                 "complete": false, "columnar" : false, "periodicity": none
-              },
-       "301": { "name": "Mi1", "type": "Mi1", "ROI": "H",
-                "complete": true, "columnar" : true, "periodicity": 1
-              },
-       "985": { "name": "Tm3a", "type": "Tm3", "ROI": none,
-                "complete": true, "columnar" : true, "periodicity": 2
-              }
+    "14678": {
+        "Superclass": "Lamina", "Type": "L5", "Name": "L5-P", "Class": "L"
+    }, 
+    "114789": {
+        "Superclass": "Transmedulla", "Type": "Tm4", "Name": "Tm4-E", "Class": "Tm"
     }
     }
 
-In this example, there are three important neurons.  The key is the body ID.  The first neuron "T4a" is the name of "T4" type of neuron.  This neuron is non-columnar and occurs primarily in layer 10.  In general, the ROI designated is subjective but a useful guide.  The arbors of neurons often touch multiple layers and columns.  One can quantify the location of different parts of the neuron precisely by consulting the reconstructed skeletons (provided in the repo) and ROI datatypes stored in DVID.   The second neuron "Mi1" is of type "Mi1" and is a columnar cell in the home column.  The "Tm3a" neuron is columnar but actually exists in between columns, so it has no specific ROI designation.  It is believed to occur two times, on average, per column.
+The key is this data structure is the body ID (the unique numeric identifier of each body within the dataset). The first neuron "L5-P" is the name of an "L5" type of neuron, which arborizes in column P. "L5" is a member of the "L" (Lamina Monopolar Cells) class, which is itself a member of the "Lamina" superclass. The second neuron "Tm4-E" is of type "Tm4", and arborizes in column E. This makes it a member of the "Tm" class, which is a member of the "Transmedulla" superclass, because it has an arborization that sends an axon out of the medulla into a downstream region. 
 
 ## Body Overlap Graph (DVID Label Graph) (JSON file format)
 
