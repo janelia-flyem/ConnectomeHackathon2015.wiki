@@ -31,7 +31,7 @@ Gorgonian is a web-based interactive graph visualization for the connectome. Gor
 
 ## DVID Volume Viewer
 
-The DVID Volume Viewer is a javascript, browser based, tool for viewing the greyscale imagery and segmentation data within a repository. It is similar in design to google maps, but with some additional features specific to this data type. For example, the imagery data can be interrogated in the XY, XZ, and YZ cut planes. There is also an interface to allow quick navigation to any point in the 3D volume. The intention is to facilitate quick investigation of the data without the need to install more complicated analysis tools.  
+The DVID Volume Viewer is a javascript, browser based, tool for viewing the grayscale imagery and segmentation data within a repository. It is similar in design to google maps, but with some additional features specific to this data type. For example, the imagery data can be interrogated in the XY, XZ, and YZ cut planes. There is also an interface to allow quick navigation to any point in the 3D volume. The intention is to facilitate quick investigation of the data without the need to install more complicated analysis tools.  
 
 A live instance of the [Volume Viewer](http://emanalysis.janelia.org/volume_viewer) containing repositories from emrecon100 is available.
 
