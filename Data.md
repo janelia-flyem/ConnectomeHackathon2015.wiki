@@ -7,9 +7,11 @@ The datatypes are expressed using [JSON](http://www.json.org/).  Datatype 1 and 
 The first and third datatype provide information on all bodies that intersect the entire segmented dataset (larger than the seven column region that was manually verified and revised).  As such, there are many small body fragments and untraceable orphan processes.  Attendees should concentrate on *important* bodies.  What is important?  The neurons described in datatype 2 should be included.  One might also consider very big bodies (determined by the graph in datatype 3) or bodies with a lot of synapses (determined by the synapse info in datatype 1).
 
 ## Synapse Graph (JSON file format):
-*(for legacy reasons synapses are referred to as "T-bars")*
+*(Synapses may be referred to as "T-bars". These are structures specific to the fly visual system, where they are presynaptic specializations at all synapses.)*
 
 As expected for a hackathon on a connectomics, the most important datatype is the one that describes how the neurons are connected to each other.  We provide this information as list of synapses/T-bars giving the pre-synaptic body and post-synaptic partners.  Each synapse can have multiple partners.  Synapse and partners will heretofore be referred to as elements. Each element has a representative X,Y,Z coordinate (right-handed coordinate system) which is inside the correct body.  A body ID is provided for element (a body ID 0 indicates that the synapse is not on a body label).  There is also a confidence field for each element.  When a proofreader is less sure about the annotation, he/she marks it as 0.5.  This field was not used extensively or consistently in our process but may provide some useful information.
+
+To anyone familiar with cortical synapses, it is important to note that the synapses in the fly visual system are almost always divergent: they have a single presynaptic specialization (a "T-bar") which contacts multiple postsynaptic partners (marked by postsynaptic densities). This is evidence in the example of the data structure, below. 
 
 Example: *(inlined comments are delimited by '#' and are included for clarity but are not considered legal JSON format)*
 
