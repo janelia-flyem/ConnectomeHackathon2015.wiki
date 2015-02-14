@@ -93,7 +93,7 @@ Example:
 
 The key is this data structure is the body ID (the unique numeric identifier of each body within the dataset). The first neuron "L5-P" is the name of an "L5" type of neuron, which arborizes in column P. "L5" is a member of the "L" (Lamina Monopolar Cells) class, which is itself a member of the "Lamina" superclass. The second neuron "Tm4-E" is of type "Tm4", and arborizes in column E. This makes it a member of the "Tm" class, which is a member of the "Transmedulla" superclass, because it has an arborization that sends an axon out of the medulla into a downstream region. 
 
-**Note: We emphasize that the body information in this data structure is to be used only as a test of connectomics analyses, and not for publishable biological insight. We have randomly changed some of the names of the neurons within the dataset. Hence, the connections are identical, and the structure of the circuit is unaffected. However, any conclusions including the names of specific cell types may be incorrect.**
+***Note: We emphasize that the body information in this data structure is to be used only as a test of connectomics analyses, and not for publishable biological insight. We have randomly changed some of the names of the neurons within the dataset. Hence, the connections are identical, and the structure of the circuit is unaffected. However, any conclusions including the names of specific cell types may be incorrect.***
 
 
 ## Body Overlap Graph (DVID Label Graph) (JSON file format)
