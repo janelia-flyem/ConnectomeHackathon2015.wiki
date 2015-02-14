@@ -4,18 +4,25 @@
 *(see original announcement [here](https://openwiki.janelia.org/wiki/download/attachments/8687459/Connectome+Analysis+Workshop+and+Hackathon.pdf))*
 
 For decades, the challenges behind extracting detailed brain connectivity maps rested in the
-acquisition of high-resolution images and the tedious manual tracing of neurons. The advent of high-throughput electron microscopy (EM) imaging, coupled with sophisticated computer vision algorithms, greatly increases our ability to produce large connectivity maps quickly. We have recently seen successful deciphering of large connectomes in the mammalian retina and fly optic lobe. Now, exciting challenges are emerging in not just how to process images, but also how to interpret and analyze these data.
+acquisition of high-resolution images, followed by the tedious manual tracing of neurons. The advent of high-throughput electron microscopy (EM) imaging, coupled with sophisticated computer vision algorithms, greatly increases our ability to produce large connectivity maps quickly. We have recently seen the successful reconstruction of large connectomes in the mammalian retina and fly optic lobe. Now, exciting challenges are emerging in not just how to process these images, but also how to interpret and analyze the resulting data.
 
-To address these challenges, Janelia Research Campus will host the first workshop and programming hackathon dedicated to connectome data analysis. Among the questions to address are: 
+To address these challenges, Janelia Research Campus will host the first workshop and programming hackathon dedicated to connectome data analysis. 
+
+We can divide the questions to address into two general categories. The first is composed of determining how one can derive statistically valid structure from a connectome. Given the often fuzzy connection strength in a connectome derived from the current semi-automated methods, one asks:
 
 * How to find common connectivity motifs given fuzzy connection strengths? 
-* How to spot anomalies in the connectome graph? 
-* What statistics should be extracted? 
 * What differences between two (or more) connectomes are meaningful and which are irrelevant? 
+* How to spot anomalies in the connectome graph? 
+* What statistics should be extracted?
 
-Several questions are becoming possible to discuss not just in theory, but also concretely with specific data. Beyond developing answers to these questions, this workshop will provide, through dialogue and exploration, valuable feedback to data collectors and tighten the loop between what questions are the goals of connectomics and how the data should be collected.
+The second category is in the use of connectomes for deriving biological insight. This includes questions such as:
 
-The workshop will center around cutting edge data collected from the fly optic lobe, though we welcome participants to bring and/or consider other connectomes. Results and tools will be introduced in the workshop. After preliminary discussions geared to a general audience, a hackathon will implement and open-source algorithms to analyze real datasets.  Participants from various backgrounds and disciplines with some programming experience are encouraged to attend the hackathon. Participants can contribute both novel solutions to known problems and/or straightforward implementations of known algorithms.
+* Is it possible to derive possible functional roles for neurons within a connectome, through their connections? 
+* Given the network structure of a connectome, and a limited set of possible manipulations of the neurons, what are the most informative experiments that can be performed to better understand the underlying circuits?
+
+The recent work in reconstructing large connectomes has begun to make it possible to discuss these questions not just in theory, but also with specific, concrete data. In this workshop, we hope to address some of these questions. In addition, this workshop should provide, through dialogue and exploration, valuable feedback to the data collectors, allowing them to tighten the loop between the goals of connectomics and the way that data should be collected to best facilitate the answering of these questions. 
+
+The workshop will center around a cutting edge dataset collected from the fly optic lobe by the Janelia Fly EM team, though we welcome participants to bring and/or consider other connectomes. Results and tools will be introduced in the workshop. After preliminary discussions geared to a general audience, the participants will implement open-source algorithms to analyze these datasets. Participants from various backgrounds and disciplines with some programming experience will be attending the hackathon and ideally, these algorithms will include both novel solutions to known problems and/or novel implementations of known algorithms.
 
 ## About the Fly EM Team
 
