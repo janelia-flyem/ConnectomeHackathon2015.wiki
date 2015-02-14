@@ -10,15 +10,15 @@ To address these challenges, Janelia Research Campus will host the first worksho
 
 We can divide the questions to address into two general categories. The first is composed of determining how one can derive statistically valid structure from a connectome. Given the often fuzzy connection strength in a connectome derived from the current semi-automated methods, one asks:
 
-* How to find common connectivity motifs given fuzzy connection strengths? 
+* How to find common connectivity motifs within a connectome? 
 * What differences between two (or more) connectomes are meaningful and which are irrelevant? 
 * How to spot anomalies in the connectome graph? 
 * What statistics should be extracted?
 
 The second category is in the use of connectomes for deriving biological insight. This includes questions such as:
 
-* Is it possible to derive possible functional roles for neurons within a connectome, through their connections? 
-* Given the network structure of a connectome, and a limited set of possible manipulations of the neurons, what are the most informative experiments that can be performed to better understand the underlying circuits?
+* Is it possible to derive possible functional roles for neurons within a connectome, through their connections?
+* Given the network structure of a connectome, and a limited set of possible manipulations of the neurons, what are the most informative experiments that can be performed to better constrain the function of the underlying circuits?
 
 The recent work in reconstructing large connectomes has begun to make it possible to discuss these questions not just in theory, but also with specific, concrete data. In this workshop, we hope to address some of these questions. In addition, this workshop should provide, through dialogue and exploration, valuable feedback to the data collectors, allowing them to tighten the loop between the goals of connectomics and the way that data should be collected to best facilitate the answering of these questions. 
 
