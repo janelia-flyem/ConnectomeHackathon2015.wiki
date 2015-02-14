@@ -70,6 +70,8 @@ Example: *(inlined comments are delimited by '#' and are included for clarity bu
 
 In this example, body 501 has two T-bars and six total partners.  One of the synapses/T-bars on body 501 connects to bodies 435 and 315.  Another T-bar connects body 501 to bodies 315, 130, 1023, and 1432.  In the provided synapses.json file, there are over 40,000 T-bars.  Information on particular body ids like 501 can be retrieved from the next two datatypes.
 
+_**Important note: We emphasize that the body information in this data structure is to be used only as a test of connectomics analyses, and not for publishable biological insight. We have randomly changed some of the names of the neurons within the dataset. Hence, the connections are identical, and the structure of the circuit is unaffected. However, any conclusions including the names of specific cell types may be incorrect.  **_
+
 ## Neuron Meta Info (JSON file format)
 
 In the reconstruction, there are thousands of body IDs. Only a few hundred of these body IDs refer to neurons that are large enough to identify by type (through comparison with other methods, e.g. through random silver staining of different cell types or genetic targeting of fluorescent proteins to different cell types). Some of the neuronal fragments remaining are due to incompleteness in reassembly of the fragments, but that should constitute only a small fraction of the dataset. 
