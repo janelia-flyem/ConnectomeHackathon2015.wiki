@@ -2,7 +2,7 @@
 
 ## General Goals
 
-* Bring the community together and learn the state-of-the-art in connectome analysis
+* Bring the community together and learn the state-of-the-art in the analysis of connectomes
 
 * Get a better understanding of how connectomes will be used and the types of analyses and infrastructure needed
 
