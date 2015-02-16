@@ -10,9 +10,9 @@
 * Lunch (11:30 AM - 1:00 PM)
  
 * Session 2: Connectomes as a Neurobiology Tool (1:00-2:00 PM) (20 min talks)
- * Michael Reiser (Group Leader)
- * Gerry Rubin (Executive Director)
+ * isualizing fly vision: direct observation of ON and OFF pathways -- Michael Reiser (Group Leader)
  * Shaul Druckmann (Group Leader)
+ * How a biologist envisions using the fly connectome -- Gerry Rubin (Executive Director)
 
 * Tools for Connectomics (2:30-4:00 PM)
  * Distributed, Versioned, Image Datastore (DVID) -- Bill Katz (Senior Software Engineer) (30 min)
