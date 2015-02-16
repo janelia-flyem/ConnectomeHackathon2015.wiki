@@ -24,7 +24,7 @@ The recent work in reconstructing large connectomes has begun to make it possibl
 
 The workshop will center around a cutting edge dataset collected from the fly optic lobe by the Janelia Fly EM team, though we welcome participants to bring and/or consider other connectomes. Results and tools will be introduced in the workshop. After preliminary discussions geared to a general audience, the participants will implement open-source algorithms to analyze these datasets. Participants from various backgrounds and disciplines with some programming experience will be attending the hackathon and ideally, these algorithms will include both novel solutions to known problems and/or novel implementations of known algorithms.
 
-## License for Data
+## Data and Use License
 
 This data cannot be used for biological discovery or biological publications before Fly EM publishes this material.  For other purposes (general bio data analysis algorithms, etc), this data is made available under the Open Data Commons Attribution License: http://opendatacommons.org/licenses/by/1.0/. A simple description of the license is provided [here](http://opendatacommons.org/licenses/by/summary/).
 
