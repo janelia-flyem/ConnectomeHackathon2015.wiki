@@ -26,7 +26,7 @@ The workshop will center around a cutting edge dataset collected from the fly op
 
 ## Data and Use License
 
-This data cannot be used for biological discovery or biological publications before Fly EM publishes this material.  For other purposes (general bio data analysis algorithms, etc), this data is made available under the Open Data Commons Attribution License: http://opendatacommons.org/licenses/by/1.0/. A simple description of the license is provided [here](http://opendatacommons.org/licenses/by/summary/).
+This data cannot be used for biological discovery or biological publications before Fly EM publishes it.  For other purposes (general bio data analysis algorithms, etc), this data is made available under the Open Data Commons Attribution License: http://opendatacommons.org/licenses/by/1.0/. A simple description of the license is provided [here](http://opendatacommons.org/licenses/by/summary/).
 
 ## About the Fly EM Team
 
