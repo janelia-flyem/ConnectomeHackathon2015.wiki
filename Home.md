@@ -24,6 +24,9 @@ The recent work in reconstructing large connectomes has begun to make it possibl
 
 The workshop will center around a cutting edge dataset collected from the fly optic lobe by the Janelia Fly EM team, though we welcome participants to bring and/or consider other connectomes. Results and tools will be introduced in the workshop. After preliminary discussions geared to a general audience, the participants will implement open-source algorithms to analyze these datasets. Participants from various backgrounds and disciplines with some programming experience will be attending the hackathon and ideally, these algorithms will include both novel solutions to known problems and/or novel implementations of known algorithms.
 
+## License for Data
+
+
 ## About the Fly EM Team
 
 [Fly EM](http://www.janelia.org/team-project/fly-em) is a project team at [Janelia Research Campus](http://janelia.org/) composed of leading biologists, computer scientists, group leaders, and trained technicians.  Our goal is to both develop the technology to extract connectomes from the fly brain using electron microscopy (EM) images and to analyze these connectomes.  For teams news and other announcements please follow *@janeliaflyem* on Twitter.
