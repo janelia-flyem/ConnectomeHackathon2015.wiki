@@ -10,7 +10,7 @@
 * Lunch (11:30 AM - 1:00 PM)
  
 * Session 2: Connectomes as a Neurobiology Tool (1:00-2:00 PM) (20 min talks)
- * isualizing fly vision: direct observation of ON and OFF pathways -- Michael Reiser (Group Leader)
+ * Visualizing fly vision: direct observation of ON and OFF pathways -- Michael Reiser (Group Leader)
  * Shaul Druckmann (Group Leader)
  * How a biologist envisions using the fly connectome -- Gerry Rubin (Executive Director)
 
@@ -30,7 +30,7 @@
  * Hackathon (all day -- 8:00AM -6:00 PM) (Spectrum Room / break-out at Bob's Pub)
 
 * Thursday (2/26)
- * Dinner (6:30-8:00PM) (Bob's Pub)
+ * Dinner (6:30-8:00PM) (Bob's Quiet Room)
 
 * Friday (2/27)
  * Hackathon/finalizing work (8:00-11:30 AM) (Spectrum Room / break-out at Bob's Pub)
