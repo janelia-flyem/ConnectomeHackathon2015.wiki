@@ -28,6 +28,11 @@
 
 * Tuesday-Thursday (2/24-2/26)
  * Hackathon (all day -- 8:00AM -6:00 PM) (Spectrum Room / break-out at Bob's Pub)
+ * Brief Get Together (2:00 PM) (Spectrum Room)
+ * Snack Time (2:30 PM) (by Spectrum)
+
+* Tuesday (2/24)
+ * Group Photo (2:30 PM) (outside Spectrum)
 
 * Thursday (2/26)
  * Dinner (6:30-8:00PM) (Bob's Quiet Room)
