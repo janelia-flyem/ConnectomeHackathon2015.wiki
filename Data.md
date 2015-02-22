@@ -223,7 +223,9 @@ Example:
     }
     }
 
-The key is this data structure is the body ID (the unique numeric identifier of each body within the dataset). The first neuron "Dm3-1" is the name of an "Dm3" type of neuron, which is multi columnar, and external to any single column. Therefore, we are unable to name a single, column ID. "Dm3" is a member of the "Dm" class, which is localized to the "Distal Medulla" superclass. The second neuron "L1 home" is of type "L1". In contrast to the first cell, it is single columnar, and internal to a single column - in this case, the home column. It is a memer of the "L" class, which is classified within the "Lamina" superclass (including neurons which have significant arborization within the lamina neuropil of the fly optic lobe).  
+The key is this data structure is the body ID (the unique numeric identifier of each body within the dataset). The first neuron "Dm3-1" is the name of an "Dm3" type of neuron, which is multi columnar, and external to any single column. Therefore, we are unable to name a single, column ID. "Dm3" is a member of the "Dm" class, which is localized to the "Distal Medulla" superclass. 
+
+The second neuron "L1 home" is of type "L1". In contrast to the first cell, it is single columnar, and internal to a single column - in this case, the home column. It is a member of the "L" class, which is classified within the "Lamina" superclass (including neurons which have significant arborization within the lamina neuropil of the fly optic lobe).  
 
 ***Note: We emphasize that the body information in this data structure is to be used only as a test of connectomics analyses, and not for publishable biological insight. We have randomly changed some of the names of the neurons within the dataset. Hence, the connections are identical, and the structure of the circuit is unaffected. However, any conclusions including the names of specific cell types may be incorrect.***
 
