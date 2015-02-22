@@ -18,4 +18,4 @@ Within any skeleton composed of disjoint components:
 
 In general, a user could either screen the isolated branches by themselves based on the size or only keep the nodes with the type 0 for further analysis. 
 
-** Note: ** As part of our investigation of multiple root bodies, we noticed two skeletons (body IDs: 197198 and 236103) where even the largest component did not appear to be composed of a single neuron (i.e. it was composed of fragments from different neurons, falsely merged together). As such, the skeletons associated with these bodies have been removed from the data set. In the future, if similar bodies in error are identified, they will also be removed from the data set. 
+**Note:** As part of our investigation of multiple root bodies, we noticed two skeletons (body IDs: 197198 and 236103) where even the largest component did not appear to be composed of a single neuron (i.e. it was composed of fragments from different neurons, falsely merged together). As such, the skeletons associated with these bodies have been removed from the data set. In the future, if similar bodies in error are identified, they will also be removed from the data set. 
