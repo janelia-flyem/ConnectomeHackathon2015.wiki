@@ -72,26 +72,158 @@ In this example, body 501 has two T-bars and six total partners.  One of the syn
 
 ## Neuron Meta Info (JSON file format)
 
-In the reconstruction, there are thousands of body IDs. Only a few hundred of these body IDs refer to neurons that are large enough to identify by type (through comparison with other methods, e.g. through random silver staining of different cell types or genetic targeting of fluorescent proteins to different cell types). Some of the neuronal fragments remaining are due to incompleteness in reassembly of the fragments, but that should constitute only a small fraction of the dataset. 
+In our reconstruction, there are thousands of total body IDs. Only a few hundred of these refer to neurons that are large enough to identify by type (through comparison with other methods, e.g. through random silver staining of different cell types or genetic targeting of fluorescent proteins to different cell types). 
 
-For each of these larger body, we provide biological information (tagged to the numeric body ID) that aids in classifying the neuron. Each neuron can be classified into a cell type, by the shape of its projections. Different neurons of the same type are located at different spatial locations. Given the repetitive structure of the fly visual system (as detailed in the [Introduction to the Fly Optic Lobe](https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/Introduction%20to%20Fly%20Optic%20Lobe%20and%20Dateset)), cells that have arborizations in mostly a single column can be named by identifying this columnar identity (which defines their spatial position). In contrast, cells which are non-columnar are harder to name, and are simply described by a numeric identifier that iterates over the different cells. 
+For each of these larger bodies, we provide information (tagged to the numeric body ID) about the classification of the neuron, derived from the morphological properties of the reconstructed cell, as well as its connections within the connectome. This information is stored in the NeuronInfo.json file. 
+
+First, each neuron can be classified into a cell type, by the shape of its projections. Different neurons of the same type are located at different spatial locations. Given the repetitive structure of the fly visual system (as detailed in the [Introduction to the Fly Optic Lobe](https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/Introduction%20to%20Fly%20Optic%20Lobe%20and%20Dateset)), cells that have arborizations in mostly a single column can be named by identifying this columnar identity (which defines their spatial position). In contrast, cells which are non-columnar are harder to name, and are simply described by a numeric identifier that iterates over the different cells. 
 
 Different types of cells can also be grouped together - through having arborizations that are anatomically similar. We divide this grouping into two levels. The first we term a "class". Classes include groupings of cells such as photoreceptors (R), or laminar monopolar cells (L) etc. The second, more inclusive grouping we term a "superclass". This groups together cells that provide input to the medulla (from the lamina) (Lamina neuron), as well as cells with arborization patterns entirely within the lamina (e.g. Intrinsic Medulla neurons). 
 
-The following example shows two identified cells within the reconstruction: 
+In addition, we also include properties characterizing the spatial location of the cell, within the array of columns of the medulla. A detailed description of the rules by which we characterized each cell is [here](https://github.com/janelia-flyem/ConnectomeHackathon2015/blob/master/wikidata/Classification%20Rules%20(and%20Exceptions).pdf). The document also includes the specific cases where the classification was chosen to differ from the rules, however, we will summarize only the logic underlying the rules, below. 
+
+As introduced above, some cells have arborizations that are primarily within a single column ROI. These are termed "single columnar" neurons. In contrast, other neurons (termed "multi columnar") arborize over multiple columns. For each neuron, we computed the fraction of the total reconstructed volume within each of the column ROIs. Normalizing this by total fraction within only the 7 column ROIs, we termed any neurons with >90% of their volume within any single ROI, "Single columnar". This description is included in neuronsinfo.json, under the "Columnar Spread" key. In addition, the computed fraction of the total volume within each of the ROIs is also included in the json file, under the key: "Column Volume Fraction". (If necessary, it is straightforward to recompute these values by querying the labelgraphs associated with each ROI, as detailed further [here](https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/DVID).)
+
+In addition to the columnar spread, each cell can be located relative to the locations of the columns. Specifically, a cell can be localized either interior, or exterior to the column; this location is determined by the position of the massed volume of the cell (see the next paragraph for a quantitative definition). It is important to emphasize that this definition is not precisely the same as the single-, multi columnar distinction (despite its obvious similarity). For example, a cell could send its arborizations entirely to a single column (and hence be classified as single columnar), but have its main volume exterior to the column, within the space between individual columns. One example of such a cell is L4 home (Body ID: 21945). 
+
+We include this additional classification in the JSON file under the key: "Columnar location". The value of the key can be either "Interior" or "Exterior". For single columnar neurons, we identify the cell as interior if >30% of its volume can be localized to the column ROIs. This threshold was chosen because 30% of the total volume within the reconstruction is within the column ROIs. Therefore, a completely random cell which covers the entire region would necessarily have 30% of its volume within the column ROIs. Since such a cell would reasonably be termed "External", the threshold appears reasonable. For multi columnar neurons, since most such neurons do cover several columns, they are assumed to be all exterior. There are some exceptions to both rules (due to the structure of their anatomical connections). However, these cannot be identified through any specific quantitative rule and, hence, have been specifically defined as exceptions. They are detailed [here](https://github.com/janelia-flyem/ConnectomeHackathon2015/blob/master/wikidata/Classification%20Rules%20(and%20Exceptions).pdf), and a biological explanation of the reason for their classification is also provided. 
+
+**Note:** Both the Columnar Spread and Columnar Location keys are chosen to be the same for an entire cell type. Therefore, they depend on the identification of the cell, prior to any analysis - and are not entirely dependent only on the voxel reconstruction. 
+
+For neurons that are single columnar, and internal, we can identify a single column in which a majority of the arborization is located. For neurons within the central 7 columns (which have been most completely reconstructed), we have included this column under the key: "Column ID". 
+
+In general, all the above classifications are provided to provide users who may be less familiar with the biological structure of the data set with some intuition about the structure of the system. As one example: It is generally assumed that cells which are more similar may subserve similar functions. In this case, knowledge of the anatomical classification may provide a data set to compare any classifications derived from the connectome. 
+
+In addition to the anatomical classifications, the JSON file contains a quantitative description of the location of the synaptic elements within each reconstructed neuron. The presynaptic (or Tbar) locations are the locations where the neuron outputs synaptic inputs to other neurons. The fraction within each of the column ROIs is provided (key: "Column Tbar Fraction"), as well as the fraction within each medulla layer (introduced [here](https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/Introduction%20to%20Fly%20Optic%20Lobe%20and%20Dateset)) (key: "Layer Tbar Fraction"). Similarly, the postsynaptic (or PSD) locations - i.e. locations where the neuron receives synaptic input from other neurons - are also included, and are stored under the keys: "Column PSD Fraction" and "Layer PSD Fraction", respectively. (If necessary, it is straightforward to recompute these values by querying the column or layer ROIs with the locations of all synapses (located within the synapses.json, described above). Details on the query can be found [here](https://github.com/janelia-flyem/ConnectomeHackathon2015/wiki/DVID).)
+
+We now show the neuroninfo.json file structure for two identified cells within the reconstruction: 
 
 Example:
 
     {
-    "14678": {
-        "Superclass": "Lamina", "Type": "L5", "Name": "L5-P", "Class": "L"
+    "103": {
+        "Class": "Dm", 
+        "Column ID": "", 
+        "Column PSD Fraction": {
+            "A": "0.3454545455", 
+            "B": "0.3818181818", 
+            "C": "0", 
+            "D": "0", 
+            "E": "0", 
+            "F": "0", 
+            "home": "0.1363636364"
+        }, 
+        "Column Tbar Fraction": {
+            "A": "0.2857142857", 
+            "B": "0.4285714286", 
+            "C": "0", 
+            "D": "0", 
+            "E": "0", 
+            "F": "0", 
+            "home": "0.2857142857"
+        }, 
+        "Column Volume Fraction": {
+            "A": "0.417286948", 
+            "B": "0.2645275129", 
+            "C": "0", 
+            "D": "0", 
+            "E": "0", 
+            "F": "0", 
+            "home": "0.1184828293"
+        }, 
+        "Columnar Location": "Exterior", 
+        "Columnar Spread": "Multi Columnar", 
+        "Layer PSD Fraction": {
+            "m1": "0.2342342342", 
+            "m10": "0", 
+            "m2": "0.7657657658", 
+            "m3": "0", 
+            "m4": "0", 
+            "m5": "0", 
+            "m6": "0", 
+            "m7": "0", 
+            "m8": "0", 
+            "m9": "0"
+        }, 
+        "Layer Tbar Fraction": {
+            "m1": "0.25", 
+            "m10": "0", 
+            "m2": "0.75", 
+            "m3": "0", 
+            "m4": "0", 
+            "m5": "0", 
+            "m6": "0", 
+            "m7": "0", 
+            "m8": "0", 
+            "m9": "0"
+        }, 
+        "Name": "Dm3-1", 
+        "Superclass": "Distal Medulla", 
+        "Type": "Dm3"
     }, 
-    "114789": {
-        "Superclass": "Transmedulla", "Type": "Tm4", "Name": "Tm4-E", "Class": "Tm"
+    "10319": {
+        "Class": "L", 
+        "Column ID": "home", 
+        "Column PSD Fraction": {
+            "A": "0", 
+            "B": "0", 
+            "C": "0", 
+            "D": "0", 
+            "E": "0", 
+            "F": "0.0172413793", 
+            "home": "0.8620689655"
+        }, 
+        "Column Tbar Fraction": {
+            "A": "0", 
+            "B": "0", 
+            "C": "0", 
+            "D": "0", 
+            "E": "0", 
+            "F": "0.0427350427", 
+            "home": "0.9487179487"
+        }, 
+        "Column Volume Fraction": {
+            "A": "0", 
+            "B": "0", 
+            "C": "1.96928842624444E-005", 
+            "D": "0", 
+            "E": "0.0006044598", 
+            "F": "0.0250923941", 
+            "home": "0.9284273158"
+        }, 
+        "Columnar Location": "Interior", 
+        "Columnar Spread": "Single Columnar", 
+        "Layer PSD Fraction": {
+            "m1": "0.7459016393", 
+            "m10": "0", 
+            "m2": "0.0901639344", 
+            "m3": "0", 
+            "m4": "0.0081967213", 
+            "m5": "0.1557377049", 
+            "m6": "0", 
+            "m7": "0", 
+            "m8": "0", 
+            "m9": "0"
+        }, 
+        "Layer Tbar Fraction": {
+            "m1": "0.5702479339", 
+            "m10": "0", 
+            "m2": "0.0082644628", 
+            "m3": "0", 
+            "m4": "0", 
+            "m5": "0.3884297521", 
+            "m6": "0.0330578512", 
+            "m7": "0", 
+            "m8": "0", 
+            "m9": "0"
+        }, 
+        "Name": "L1 home", 
+        "Superclass": "Lamina", 
+        "Type": "L1"
     }
     }
 
-The key is this data structure is the body ID (the unique numeric identifier of each body within the dataset). The first neuron "L5-P" is the name of an "L5" type of neuron, which arborizes in column P. "L5" is a member of the "L" (Lamina Monopolar Cells) class, which is itself a member of the "Lamina" superclass. The second neuron "Tm4-E" is of type "Tm4", and arborizes in column E. This makes it a member of the "Tm" class, which is a member of the "Transmedulla" superclass, because it has an arborization that sends an axon out of the medulla into a downstream region. 
+The key is this data structure is the body ID (the unique numeric identifier of each body within the dataset). The first neuron "Dm3-1" is the name of an "Dm3" type of neuron, which is multi columnar, and external to any single column. Therefore, we are unable to name a single, column ID. "Dm3" is a member of the "Dm" class, which is localized to the "Distal Medulla" superclass. The second neuron "L1 home" is of type "L1". In contrast to the first cell, it is single columnar, and internal to a single column - in this case, the home column. It is a memer of the "L" class, which is classified within the "Lamina" superclass (including neurons which have significant arborization within the lamina neuropil of the fly optic lobe).  
 
 ***Note: We emphasize that the body information in this data structure is to be used only as a test of connectomics analyses, and not for publishable biological insight. We have randomly changed some of the names of the neurons within the dataset. Hence, the connections are identical, and the structure of the circuit is unaffected. However, any conclusions including the names of specific cell types may be incorrect.***
 
