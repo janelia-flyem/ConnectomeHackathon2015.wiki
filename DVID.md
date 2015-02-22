@@ -90,7 +90,7 @@ The subgraph endpoint returns body overlap for the bodies specified in a JSON up
 
     http://DVIDSERVER/api/node/<UUID>/bodygraph/subgraph
 
-To retrieve a subgraph with only vertex 425 and vertex 2343 using Curl, try
+Retrieving the entire graph may take a few minutes.  To retrieve a subgraph with only vertex 425 and vertex 2343 using Curl, try
 
     curl -X GET DVIDSERVER/api/node/<UUID>/bodygraph/subgraph -d '{"Vertices" : [{"Id" : 425}, {"Id": 2343}], "Edges" : []}'
 
