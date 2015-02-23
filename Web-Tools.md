@@ -5,7 +5,11 @@ We have implemented several static javascript utilities to help visualize connec
 During the hackathon, these tools will be available through a Janelia server and will access the DVID server for data.  In many cases, like for SharkViewer, the visualization does not require DVID but can work with specific data files, such as SWC files.
 
 ## Tables
-*TBD*
+The FlyEM Tables show statistics on the connectivity of cells by type.
+
+[FlyEM Tables](http://emanalysis.janelia.org/flyem_tables.php) are available during the hackathon.
+
+FlyEM Tables is available on github under [FlyEM Web Vizualizations](https://github.com/janelia-flyem/FlyEM_Web_Visualization). It can draw data from DVID using a key-value datastore or directly from JSON files.
 
 ## SharkViewer
 SharkViewer is a web-based viewer for SWC neuron files. It is written entirely in JavaScript using Three.js. To view SWC format guidelines visit: http://research.mssm.edu/cnic/swc.html
