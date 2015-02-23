@@ -27,7 +27,7 @@ Gorgonian is a web-based interactive graph visualization for the connectome. Gor
 
 [Gorgonian](http://emanalysis.janelia.org/gorgonian.php) will be populated with the data from the seven column reconstruction during the hackathon.
 
-*TBD - github repo, video*
+Gorgonian is available on github under [FlyEM Web Vizualizations](https://github.com/janelia-flyem/FlyEM_Web_Visualization). It can draw data from DVID using a key-value datastore or directly from JSON files.
 
 ## DVID Volume Viewer
 
