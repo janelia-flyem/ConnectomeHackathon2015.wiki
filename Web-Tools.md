@@ -33,6 +33,10 @@ Gorgonian is a web-based interactive graph visualization for the connectome. Gor
 
 Gorgonian is available on github under [FlyEM Web Vizualizations](https://github.com/janelia-flyem/FlyEM_Web_Visualization). It can draw data from DVID using a key-value datastore or directly from JSON files.
 
+You can watch this [movie](https://github.com/janelia-flyem/ConnectomeHackathon2015/blob/master/wikidata/gorgonian.mov) to learn how to use Gorgonian.
+
+BTW: The name was inspired by the scientific name for sea fans.
+
 ## DVID Volume Viewer
 
 The DVID Volume Viewer is a javascript, browser based, tool for viewing the grayscale imagery and segmentation data within a repository. It is similar in design to google maps, but with some additional features specific to this data type. For example, the imagery data can be interrogated in the XY, XZ, and YZ cut planes. There is also an interface to allow quick navigation to any point in the 3D volume. The intention is to facilitate quick investigation of the data without the need to install more complicated analysis tools.  
