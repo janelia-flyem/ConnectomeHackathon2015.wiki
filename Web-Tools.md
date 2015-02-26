@@ -4,6 +4,12 @@ We have implemented several static javascript utilities to help visualize connec
 
 During the hackathon, these tools will be available through a Janelia server and will access the DVID server for data.  In many cases, like for SharkViewer, the visualization does not require DVID but can work with specific data files, such as SWC files.
 
+## (new) CATMAID
+
+Stephan Gerhard imported the FIB-25 data and modified CATMAID to use DVID for grayscale tile serving.  You can use his public server to inspect the data:
+
+<a href="http://104.236.100.201/medulla/" target="_blank">http://104.236.100.201/medulla/</a>
+
 ## Tables
 The FlyEM Tables show statistics on the connectivity of cells by type.
 
