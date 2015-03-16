@@ -14,7 +14,8 @@ Focus areas at the hackathon included:
 Areas of improvement and suggestions for the future include:
 
 * Provide more than one connectome
-* Provide the dataset earlier (more time to consume before the hackathon)
+* Ensure that synapse points are part of the skeleton (currently just assume that the line connecting the synaptic point to the closest skeletal point is sufficient)
+* Provide the dataset earlier (more time to consume before the hackathon) (only about a week for this event)
 * Split the group into separate teams (more focused groups)
 * Provide more scripts for parsing the data up front
 * Establish a better domain API
