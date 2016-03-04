@@ -1,6 +1,6 @@
 # Participants
 
-Several Janelian groups will be participating in the hackathon to some degree: Scientific Computing, Saalfeld Lab, Cardona Lab, Turaga Lab, Reiser Lab, and Druckman Lab.  Janelia is very fortunate to be hosting the following attendees:
+Janelia is very fortunate to be hosting the following attendees:
 
 **Workshop and Hackathon**
 
@@ -24,3 +24,5 @@ Several Janelian groups will be participating in the hackathon to some degree: S
 * Edmund Talley (NIH)
 * David	Markowitz (IARPA)
 * Cun-Quan Zhang (West Virginia University)
+
+In addition, several Janelian groups will be participating in the hackathon to some degree: Scientific Computing, Saalfeld Lab, Cardona Lab, Turaga Lab, Reiser Lab, and Druckman Lab.  
